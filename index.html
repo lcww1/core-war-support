@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Core War support</title>
+<style>
+:root{color-scheme:light dark;--bg:#f9f9f7;--fg:#19232d;--muted:#555f6a;--link:#0059ac;--line:#cdd4db;--wash:#e8eff6}
+@media(prefers-color-scheme:dark){:root{--bg:#16191f;--fg:#f3f6f9;--muted:#b5c0cc;--link:#88c9ff;--line:#404956;--wash:#223348}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.58 system-ui,sans-serif}
+a{color:var(--link);text-underline-offset:.18em;overflow-wrap:anywhere}a:focus-visible{outline:3px solid var(--link);outline-offset:4px}
+main,nav,footer{width:min(100% - 40px,720px);margin:auto}nav,footer{display:flex;gap:20px;align-items:center;flex-wrap:wrap;padding:24px 0;font-size:.92rem}
+nav{border-bottom:1px solid var(--line);margin-bottom:42px}nav strong{margin-right:auto}nav img{height:42px;width:42px}
+footer{border-top:1px solid var(--line);margin-top:54px;margin-bottom:28px;color:var(--muted)}
+h1,h2,h3{line-height:1.16;letter-spacing:-.035em;text-wrap:balance}h1{font-size:clamp(2rem,5.3vw,3.1rem);margin:.3em 0}
+h2{font-size:1.38em;margin:1.65em 0 .45em}p{margin:0 0 1em}strong{font-weight:650}
+.kicker{font:600 .83rem/1.6 ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--link)}
+.small{color:var(--muted);font-size:.96rem}.notice{padding:18px 24px;border-radius:16px;background:var(--wash)}
+details{padding:16px 0;border-bottom:1px solid var(--line)}summary{font-weight:600;cursor:pointer}details p{margin:10px 0 0}
+.preview main,.preview nav,.preview footer{max-width:1100px;width:min(100% - 40px,1100px)}
+.hero{display:flex;align-items:center;gap:26px}.hero img{width:clamp(72px,15vw,150px);height:auto}
+.hero p{margin:0;color:var(--muted);font-size:1.22rem}.deck{font-size:1.23em;max-width:48em;margin:1.2em 0}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 18px}
+figure{margin:0}figure:first-child{grid-column:1/-1}figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
+figcaption{font-size:.95rem;font-weight:600;margin:8px 0 0}.copy{white-space:pre-line;max-width:72ch;overflow-wrap:anywhere}
+@media(max-width:680px){.gallery{grid-template-columns:1fr}.hero{gap:14px}nav{gap:12px;margin-bottom:22px}nav img{width:32px;height:32px}}
+</style></head><body class="public">
+<nav aria-label="Main"><img alt="" src="Icon.png"><strong>Core War for Mac</strong>
+<a href="index.html">Support</a><a href="privacy.html">Privacy</a></nav>
+<main><div class="kicker">Mac support · macOS 14 or later</div>
+<h1>Get help with Core War</h1>
+<p>For a first battle, choose <strong>Help → Dwarf vs Imp — Five-Minute Lesson</strong>. For the rules, keyboard shortcuts and Redcode examples, open <strong>Help → Core War Help</strong>. Both work offline.</p>
+<h2>Contact Liam Welsh</h2>
+<p class="notice">Email <a href="mailto:PlateMath.support@gmail.com?subject=Core%20War">PlateMath.support@gmail.com</a> with <strong>Core War</strong> in the subject. You can also use this address for accessibility feedback, privacy questions and deletion requests.</p>
+<p>For a bug report, include the version from About Core War, your macOS version, the preset, the seed and the steps that led to the problem. A small example using an included warrior is ideal. Please omit private files and student information.</p>
+<h2>Common questions</h2>
+<details open><summary>Why is the old code still running?</summary>
+<p>Editing changes the source. Choose Load / Reset or press ⌘R to assemble it and start a new battle. Save a warrior with ⌘S to keep a copy in My Warriors.</p></details>
+<details><summary>Where did my draft go?</summary>
+<p>Choose File → Recover Draft after replacing or removing an unsaved warrior. Use Save Warrior As Copy to keep a separate version. The workspace reopens at cycle zero, without the recording.</p></details>
+<details><summary>What if autosave stops?</summary>
+<p>Keep the window open. Save each changed warrior as a copy or export it to a new file. Close any second copy of Core War and reopen the app. If you saw a message that both versions were saved, open File → Import Earlier Setup and look for a conflicting copy in the backup list. Preview it before restoring.</p></details>
+<details><summary>How can I find a cell without using the mouse?</summary>
+<p>Press ⌘G, enter a cell number and press Return. The nearby instructions appear in the inspector. Press ⌘[ or ⌘] to move to an adjacent cell. Try ⌥⌘B for the board and ⌥⌘T for the timeline.</p></details>
+<details><summary>How do I keep a copy outside the app?</summary>
+<p>Choose File → Export Warrior and select a destination for the Redcode text. Imports create local copies. Your original file stays in its original location.</p></details></main><footer>© 2026 Liam Welsh · Core War for macOS</footer></body></html>

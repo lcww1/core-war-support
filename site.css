@@ -304,7 +304,7 @@ footer span{margin-right:auto}
 :is(#ring,#hit) #queue strong{padding:15px 8px}
 :is(#ring,#hit) .legend{font-size:.88rem}
 @media(forced-colors:active){#ring #dial{fill:CanvasText}#dial path,#dial .copy{stroke:CanvasText}#dial .arrow{stroke:LinkText}}
-.course-list .next-experiment:nth-child(7){border-color:#ffaec9;grid-column:1/-1}
+.course-list .next-experiment:nth-child(7){border-color:#ffaec9}
 .course-list .next-experiment:nth-child(7) .label{color:#ffaec9}
 #hit .move{display:grid;gap:3px;padding:9px 14px;border-radius:9px;background:var(--panel);margin-top:9px;text-align:left}
 #hit .move b{color:var(--accent);font-size:.95rem}
@@ -313,3 +313,16 @@ footer span{margin-right:auto}
 #hit #states div:last-child{outline:2px solid var(--accent);outline-offset:-2px}
 #hit .strip code{font:700 1.06rem var(--mono);color:inherit}
 @media(forced-colors:active){#hit #states div:last-child,#hit #queue div:first-child{outline-color:Highlight}}
+.course-list .next-experiment:nth-child(8){border-color:#c1ec8e}
+.course-list .next-experiment:nth-child(8) .label{color:#c1ec8e}
+#bit #match{font:600 1.04rem/1.4 var(--mono);color:var(--accent);margin-top:0}
+#bit table{margin-top:12px;text-align:center}
+#bit td,#bit th{padding:7px 2px}
+#bit thead th{font:600 .86rem/1.3 system-ui,sans-serif}
+#bit tr[aria-current]{outline:2px solid currentColor;outline-offset:-1px}
+#bit #events{display:grid;gap:5px;margin-top:14px;padding:14px;background:var(--panel);border-radius:10px;text-align:left;font-size:1rem;font-variant-numeric:tabular-nums}
+#bit #events b{color:var(--accent)}
+#bit #events strong{margin-top:4px}
+#bit .legend{font-size:.88rem}
+#bit .trace-controls[hidden]{display:none}
+@media(max-width:420px){#bit table,#bit thead th{font-size:.76rem}#bit td,#bit th{padding:7px 1px}}

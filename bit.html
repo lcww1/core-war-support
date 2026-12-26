@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Can one bit win four rounds? · Core War">
+<title>Can one bit win four rounds? · Core War</title>
+<link rel="icon" href="Icon.png"><link rel="stylesheet" href="site.css"><script defer src="bit.js"></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap" aria-label="Main">
+<a href="./" class="brand"><img alt="" width="40" height="40" src="Icon.png"> Core War <span>Redcode Lab</span></a>
+<div>
+<a href="./#lesson">Intro</a>
+<a href="./#course">Course</a>
+<a href="./#classroom">Classroom</a>
+<a href="./#mac">Mac app</a>
+<a href="support.html">Support</a></div>
+<a class="repo" href="https://github.com/lcww1/CoreWar-Public">GitHub <span aria-hidden="true">↗</span></a>
+</nav></header>
+<main id="main">
+<section class="wrap course" aria-labelledby="experiment-title">
+  <p class="label"><span class="spectrum" aria-hidden="true"></span>Computing course · Experiment 8 · 10 min</p>
+  <h1 id="experiment-title">Can one bit <em>win four rounds?</em></h1>
+  <p class="lead">A shot that wins the first round misses in the second. The code and the target are the same. Can a warrior remember whose turn it is to go first?</p>
+  <p><a href="#resources">Worksheet and teacher notes</a> · <a href="hit.html">Experiment 7 · Can one hit stop all three Imps?</a></p>
+  <div class="lab" id="bit">
+    <h2>Try it on paper</h2>
+    <p>Make a card with 0 on one side and 1 on the other. Start each match with 0 up. Play four rounds. Imp Ring goes first in rounds 1 and 3. One Bit goes first in rounds 2 and 4.</p>
+    <p>Every round, Ring writes MOV to cell 58 on turn 7 and reads the cell on turn 8. One Bit wins if it writes DAT after the copy and before the read. Otherwise the round is a tie. The first warrior acts first on every turn of that round.</p>
+    <p>Fire on turn 7 every time. Count your wins. Next, add the number on the card to 7 to find the firing turn, then flip the card for the next round. Use the <a href="#resources">worksheet</a> to record both matches.</p>
+  </div>
+  <p class="note">The browser models the ring and the bit independently. All 120 rounds match the Mac engine. The pMARS debugger confirmed all 3,044 instruction fetches across the 30 matches.</p>
+  <details><summary>Change one digit in Redcode</summary>
+    <p>The <a href="ring.html">Imp Ring launcher</a> starts at 0 in an 80-cell core. One Bit starts at 40. Both programs reload at those addresses every round. Allow eight instructions, 80 processes per warrior and 13 turns. Enable P-space and play four rounds.</p>
+    <div class="codepair">
+      <div><h3>Flip · Target 58 · Base 7</h3><pre><code>;redcode-94
+;name One Bit
+;assert 1
+       LDP.A  #1, $delay
+delay  ADD.AB #0, $wait
+       SUB.A  $delay, $save
+save   STP.AB #1, #1
+wait   DJN.B  $wait, #2
+       MOV.I  $bomb, $13
+       JMP    $0
+bomb   DAT    $0, $0
+       END</code></pre></div>
+      <div><h3>Follow the bit</h3>
+        <p>LDP reads private slot 1 into the first number in ADD. ADD increases the countdown by that amount. SUB subtracts the bit from the first number in STP. STP stores the answer in slot 1 for next time.</p>
+        <p>Change the save line to <code>STP.AB #0, #1</code> and start a fresh match. Slot 1 starts at 0. What does subtracting 0 from 0 save every round?</p></div>
+    </div>
+    <p>The first four instructions take four turns. With a count of 2, DJN takes turns 5 and 6. MOV fires on turn 7 from cell 45 and writes DAT to 45 + 13 = 58. The final JMP waits in place. To try another base, set the count to the base minus five. To aim at 5 or 32, use an offset of −40 or −13.</p>
+  </details>
+  <details id="proof"><summary>Explain the bit</summary>
+    <p><strong>How can going first hurt?</strong> When Ring goes first, its turn 7 copy arrives just before the shot. Reverse the order and Ring repairs the damage on the same turn. One Bit must wait until turn 8, when it gets to act just before the read.</p>
+    <p><strong>What survives the reset?</strong> Each warrior has private memory called P-space. The match records the last result in slot 0. One Bit uses slot 1 instead. It only needs two values, so you can model that slot with one two-sided card.</p>
+    <p><strong>Is the program learning?</strong> Flip changes the bit even after a miss. It follows a repeating schedule. At cell 58 a base of 7 produces four wins. A base of 8 produces four ties. Compare the order of the three events in the second round of each match.</p>
+    <p><strong>Try a different schedule on paper.</strong> Keep the base at 7 and let Ring go first in all four rounds. Which rule now wins more often? What assumption did Flip depend on?</p>
+  </details>
+</section>
+<section id="resources" class="band">
+  <div class="wrap">
+    <p class="label">Classroom materials</p>
+    <h2>A two-sided memory</h2>
+    <p class="lead">Give one partner a card and the other the turn schedule. Run the same match twice, changing just the rule for saving one bit.</p>
+    <div class="further">
+      <div><h3>Student worksheet</h3><p><a href="classroom/Bit-student.pdf">Print the one-page activity</a> · <a href="classroom/Bit-student.md" download>Editable text</a></p></div>
+      <div><h3>Teacher notes</h3><p><a href="classroom/Bit-teacher.pdf">Teaching plan and answers</a> · <a href="classroom/Bit-teacher.md" download>Editable text</a></p></div>
+    </div>
+    <p class="note">In the <a href="https://github.com/lcww1/CoreWar-Public#computing-course">Mac course edition</a>, choose Help → Can one bit win four rounds? The browser and paper versions work independently.</p>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap"><span>© 2026 Liam Welsh · Core War for Mac</span>
+<a href="support.html">Support</a><a href="privacy.html">Privacy policy</a>
+<a href="https://github.com/lcww1/CoreWar-Public">Source code</a></div></footer>
+</body></html>

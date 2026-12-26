@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Can an Imp be everywhere at once? · Core War">
+<title>Can an Imp be everywhere at once? · Core War</title>
+<link rel="icon" href="Icon.png"><link rel="stylesheet" href="site.css"><script defer src="imp.js"></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap" aria-label="Main">
+<a href="./" class="brand"><img alt="" width="40" height="40" src="Icon.png"> Core War <span>Redcode Lab</span></a>
+<div>
+<a href="./#lesson">Intro</a>
+<a href="./#course">Course</a>
+<a href="./#classroom">Classroom</a>
+<a href="./#mac">Mac app</a>
+<a href="support.html">Support</a></div>
+<a class="repo" href="https://github.com/lcww1/CoreWar-Public">GitHub <span aria-hidden="true">↗</span></a>
+</nav></header>
+<main id="main">
+<section class="wrap course" aria-labelledby="experiment-title">
+  <p class="label"><span class="spectrum" aria-hidden="true"></span>Computing course · Experiment 2 · 10 min</p>
+  <h1 id="experiment-title">Can an Imp be <em>everywhere at once?</em></h1>
+  <p class="lead">An Imp leaves a copy of itself in every cell it visits. Which copies are actually running? Follow two processes through the same memory, then race a countdown.</p>
+  <p><a href="#resources">Worksheet and teacher notes</a> · <a href="dwarf.html">Experiment 1 · Why does Dwarf miss?</a></p>
+  <div class="lab" id="imp">
+    <h2>Try it on paper</h2>
+    <p>Number ten cells from 0 to 9. Put SPL $2 at 0, MOV at 1 and DAT in the rest. Start with A at 0. On turn 1, SPL puts A at 1 followed by B at 2 in the queue.</p>
+    <p>Take the first process in line. MOV copies itself one cell ahead. Put the process at that new address at the back of the line. DAT stops the process. After six turns, how far does MOV reach? Start again with B at 3.</p>
+    <p>Use the <a href="#resources">student worksheet</a> for the complete challenge.</p>
+  </div>
+  <p class="note">The browser models these three launches through Clock’s deciding turn. The Mac runs the battle to its conclusion. All 21 outcomes have been checked against the Mac engine and pMARS.</p>
+  <details><summary>Read the two programs</summary>
+    <p>Each turn starts with one Imp instruction followed by one Clock instruction. Turn 1 is cycle 0 in the Mac debugger. The diagram shows the first eight cells, then ten for the race.</p>
+    <div class="codepair">
+      <div><h3>Imp team · start at 0</h3><pre><code>SPL $2
+MOV.I $0, $1</code></pre><p>Replace the first line with <code>JMP $1</code> for a solo launch or <code>SPL $3</code> to start B one cell further ahead. In all three runs A goes to 1. MOV copies the whole instruction into the next cell.</p></div>
+      <div><h3>Clock · start at 8</h3><pre><code>DJN.B $0, #9
+DAT #0, #0</code></pre><p>DJN subtracts one from its counter and jumps back to itself while the result is nonzero. On reaching zero, Clock moves to cell 9. Change the 9 after the # to adjust the deadline.</p></div>
+    </div>
+    <p>Use Nano rules with 80 cells and a 20-cycle limit. The Mac experiment fixes the starting addresses and turn order. If you use free play, the usual Nano cycle limit is 800.</p>
+  </details>
+  <details id="proof"><summary>Explain the queue and the race</summary>
+    <p><strong>A copy can sit idle.</strong> A process is a place in the queue with an address to run. Copying an instruction changes memory. SPL adds a process. Each warrior gets one instruction per cycle, however many of its processes are waiting.</p>
+    <p><strong>Two processes can share an address.</strong> After SPL $2, A writes MOV into 2 before B runs. The queue now reads B at 2, then A at 2. B copies to 3 and A repeats the write. The processes are concurrent because they make progress by taking turns.</p>
+    <p><strong>A single digit changes the schedule.</strong> With SPL $3, B runs DAT at 3 on turn 3 and stops. A now has the remaining turns to itself. After six turns the furthest MOV is at 5, compared with 4 for the pair and 6 for a solo Imp.</p>
+    <p><strong>Can you save Clock?</strong> The solo Imp reaches 8 on turn 8. The pair needs 13 turns. The launch that loses B needs 9. Arrive on the final tick and Clock runs the new MOV immediately. Both warriors survive to the 20-turn limit. Arrive one turn late and Clock is already at 9. It runs DAT and Imp wins.</p>
+    <p>Try a new question. Would two processes still repeat each other’s work if they started on separate trails of MOV instructions? Explain which rule stays the same.</p>
+  </details>
+</section>
+<section id="resources" class="band">
+  <div class="wrap">
+    <p class="label">Classroom materials</p>
+    <h2>Run a queue on paper</h2>
+    <p class="lead">Give two students a process each. A third can play Clock. Use the worksheet to record the queue after each turn and compare three ways to start.</p>
+    <div class="further">
+      <div><h3>Student worksheet</h3><p><a href="classroom/Imp-student.pdf">Print the one-page activity</a> · <a href="classroom/Imp-student.md" download>Editable text</a></p></div>
+      <div><h3>Teacher notes</h3><p><a href="classroom/Imp-teacher.pdf">Teaching plan and answers</a> · <a href="classroom/Imp-teacher.md" download>Editable text</a></p></div>
+    </div>
+    <p class="note">In the <a href="https://github.com/lcww1/CoreWar-Public#computing-course">Mac course edition</a>, choose Help → Can an Imp be everywhere at once? The browser and paper versions work independently.</p>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap"><span>© 2026 Liam Welsh · Core War for Mac</span>
+<a href="support.html">Support</a><a href="privacy.html">Privacy policy</a>
+<a href="https://github.com/lcww1/CoreWar-Public">Source code</a></div></footer>
+</body></html>

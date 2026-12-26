@@ -11,7 +11,7 @@
 <a href="./" class="brand"><img alt="" width="40" height="40" src="Icon.png"> Core War <span>Redcode Lab</span></a>
 <div>
 <a href="./#lesson">Intro</a>
-<a href="dwarf.html">Course</a>
+<a href="./#course">Course</a>
 <a href="./#classroom">Classroom</a>
 <a href="./#mac">Mac app</a>
 <a href="support.html">Support</a></div>
@@ -29,6 +29,11 @@
     <p>Now let Imp move three cells between Dwarf’s drops. Dwarf advances five. Start with a gap of 871 and then 872. Can the gap reach zero? Use the <a href="#resources">worksheet</a> to trace both runs.</p>
   </div>
   <p class="note">The ring models a pointer. The battle table calculates addresses for Dwarf and Imp. All 12 final trials have been checked against the Mac engine and pMARS.</p>
+  <aside class="next-experiment">
+    <p class="label">Next · Experiment 2 · 10 min</p>
+    <a href="imp.html">Can an Imp be everywhere at once? →</a>
+    <p>Give Imp a second process and race a countdown.</p>
+  </aside>
   <details class="deeper"><summary>What do the instructions do?</summary>
     <p>Each cycle, Dwarf runs one instruction, then Imp runs one. Dwarf starts at 3413. Its three-instruction loop adds the stride to a pointer in 3416, copies a stop instruction called DAT to the target, then jumps back to the start.</p>
     <p>Imp copies its own MOV instruction to the next cell and runs that cell on its next turn. Older traps get overwritten. Dwarf must replace the new copy just before Imp runs it. Running DAT stops Imp.</p>

@@ -166,19 +166,19 @@ footer span{margin-right:auto}
 .course{padding-block:clamp(32px,4.3vw,64px)}
 .course .lead,#resources .lead{margin-top:18px}
 #resources .further{margin-top:30px}
-#miss{scroll-margin-top:12px;padding:clamp(16px,2.4vw,32px)}
-#miss .experiment{grid-template-columns:1fr 1fr;gap:20px 5%;grid-template-rows:auto 1fr}
-#miss h2{font-size:clamp(1.55rem,2.6vw,2.25rem)}
-#miss .trace{grid-column:2;grid-row:1/3;text-align:center;min-width:0}
-#miss .trace p{font-size:.95rem;margin-top:10px}
-#miss #prompt,#miss #reading,#miss #setup{font-weight:640;color:var(--ink)}
-#miss #setup{margin:0 0 1em;color:var(--accent)}
-#miss #reading,#miss #path,#miss table,.duel b{font:1rem/1.45 var(--mono)}
-#miss #path{font-size:.87rem}
-#miss .settings,.trace-controls{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
-#miss .settings{margin-top:18px}
-#miss select{background:var(--bg);color:var(--ink);font:inherit;border:1px solid #8795ab;border-radius:6px;padding:6px}
-#miss select:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.course .lab{scroll-margin-top:12px;padding:clamp(16px,2.4vw,32px)}
+.course .lab .experiment{grid-template-columns:1fr 1fr;gap:20px 5%;grid-template-rows:auto 1fr}
+.course .lab h2{font-size:clamp(1.55rem,2.6vw,2.25rem)}
+.course .lab .trace{grid-column:2;grid-row:1/3;text-align:center;min-width:0}
+.course .lab .trace p{font-size:.95rem;margin-top:10px}
+.course .lab #prompt,.course .lab #reading,.course .lab #setup{font-weight:640;color:var(--ink)}
+.course .lab #setup{margin:0 0 1em;color:var(--accent)}
+.course .lab #reading,.course .lab #path,.course .lab table,.duel b{font:1rem/1.45 var(--mono)}
+.course .lab #path{font-size:.87rem}
+.course .lab .settings,.trace-controls{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.course .lab .settings{margin-top:18px}
+.course .lab select{background:var(--bg);color:var(--ink);font:inherit;border:1px solid #8795ab;border-radius:6px;padding:6px}
+.course .lab select:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .trace-controls{margin-top:12px;justify-content:center;gap:8px}
 .trace-controls button{border:1px solid #8795ab;font-size:.92rem;padding:7px 12px;border-radius:7px;background:var(--panel)}
 .trace-controls button[aria-disabled=true]{background:none;color:var(--muted);cursor:default;text-decoration:none;border-color:#536176}
@@ -195,25 +195,25 @@ footer span{margin-right:auto}
 .duel b{display:block;font-size:clamp(1.6rem,3vw,2.15rem);font-weight:700}
 .duel div:first-child b{color:var(--focus)}
 .duel div:last-child b{color:#aabcfd}
-#miss table{border-collapse:collapse;width:100%;text-align:right}
-#miss caption{font-size:.92rem;color:var(--muted);padding:16px 0 8px}
-#miss th,#miss td{padding:6px 6%;border-top:1px solid #434f60}
-#miss tbody th{font-weight:inherit}
-#miss tr[aria-current]{background:var(--bg);font-weight:700;color:var(--accent)}
-@media(max-width:1050px){#miss th,#miss td{padding:6px 4%}nav{gap:12px}nav div{gap:14px}}
+.course .lab table{border-collapse:collapse;width:100%;text-align:right}
+.course .lab caption{font-size:.92rem;color:var(--muted);padding:16px 0 8px}
+.course .lab th,.course .lab td{padding:6px 6%;border-top:1px solid #434f60}
+.course .lab tbody th{font-weight:inherit}
+.course .lab tr[aria-current]{background:var(--bg);font-weight:700;color:var(--accent)}
+@media(max-width:1050px){.course .lab th,.course .lab td{padding:6px 4%}nav{gap:12px}nav div{gap:14px}}
 @media(max-width:800px){
- #miss .experiment{grid-template-columns:minmax(0,1fr);gap:18px}
- #miss .trace{grid-column:auto;grid-row:auto}
- #miss .question p{margin-top:12px}
- #miss .console{padding:16px}
+ .course .lab .experiment{grid-template-columns:minmax(0,1fr);gap:18px}
+ .course .lab .trace{grid-column:auto;grid-row:auto}
+ .course .lab .question p{margin-top:12px}
+ .course .lab .console{padding:16px}
 }
 @media(max-width:530px){
  nav div{gap:6px;font-size:.84rem}
  .trace-controls{display:grid;grid-template-columns:1fr 1fr}
  #marks button:last-child{grid-column:1/-1}
- #miss th,#miss td{padding:6px 2%}
- #miss table,#miss #reading,.duel{font-size:.9rem}
- #miss .console{padding:13px}
+ .course .lab th,.course .lab td{padding:6px 2%}
+ .course .lab table,.course .lab #reading,.duel{font-size:.9rem}
+ .course .lab .console{padding:13px}
 }
 @media(max-width:365px){nav div{font-size:.78rem;gap:4px}}
 @media(forced-colors:active){
@@ -221,6 +221,29 @@ footer span{margin-right:auto}
  .orbit text{fill:CanvasText}
  .orbit .marked circle,.orbit polyline{stroke:Highlight;stroke-width:3}
  .orbit .marked circle{fill:Canvas}
- #miss tr[aria-current]{outline:2px solid Highlight}
+ .course .lab tr[aria-current]{outline:2px solid Highlight}
 }
-#miss #previous:not(:empty){font-size:.95rem;margin-top:12px;color:var(--accent)}
+.course .lab #previous:not(:empty){font-size:.95rem;margin-top:12px;color:var(--accent)}
+.course-list{display:grid;grid-template-columns:1fr 1fr;gap:5%;scroll-margin-top:22px}
+.course-list .next-experiment:nth-child(2){border-color:#aabcfd}
+.course-list .next-experiment:nth-child(2) .label{color:#aabcfd}
+.course-list .next-experiment p:last-child{margin-top:6px}
+#listing{display:block;white-space:pre-wrap;font-size:clamp(.8rem,1.4vw,1.07rem);font-weight:bold}
+#imp #turn,#imp #clock,#imp #order{color:var(--ink);font-weight:bold}
+#imp #order{font:700 1.25rem/1.6 var(--mono);color:var(--accent)}
+#imp #action{min-height:3.15em;margin-top:6px}
+#imp #clock:empty{display:none}
+#imp #clock{margin-top:0}
+#imp .legend{font-size:.89rem}
+#cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-block:14px}
+#cells.wide{grid-template-columns:repeat(5,minmax(0,1fr))}
+#cells div{display:grid;padding:5px 0;gap:2px;border:1px solid #637183;background:var(--panel);border-radius:8px;font:1rem/1.35 var(--mono)}
+#cells small{color:var(--muted)}
+#cells .MOV{background:#173d34;border-color:#67b596}
+#cells .MOV b{color:var(--accent)}
+#cells .DJN{background:#303458;border-color:#aabcfd}
+#cells .written{outline:3px solid var(--focus);outline-offset:-3px}
+#cells span{font-weight:700;color:var(--focus);min-height:1.35em}
+@media(max-width:800px){.course-list{grid-template-columns:1fr;gap:0}}
+@media(max-width:420px){#cells{gap:4px}#cells div{font-size:.87rem}#imp #order{font-size:1.05rem}}
+@media(forced-colors:active){#cells .written{outline:3px solid Highlight}#cells div{border:1px solid CanvasText}}

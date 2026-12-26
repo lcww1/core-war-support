@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="How do three Imps form a ring? · Core War">
+<title>How do three Imps form a ring? · Core War</title>
+<link rel="icon" href="Icon.png"><link rel="stylesheet" href="site.css"><script defer src="ring.js"></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap" aria-label="Main">
+<a href="./" class="brand"><img alt="" width="40" height="40" src="Icon.png"> Core War <span>Redcode Lab</span></a>
+<div>
+<a href="./#lesson">Intro</a>
+<a href="./#course">Course</a>
+<a href="./#classroom">Classroom</a>
+<a href="./#mac">Mac app</a>
+<a href="support.html">Support</a></div>
+<a class="repo" href="https://github.com/lcww1/CoreWar-Public">GitHub <span aria-hidden="true">↗</span></a>
+</nav></header>
+<main id="main">
+<section class="wrap course" aria-labelledby="experiment-title">
+  <p class="label"><span class="spectrum" aria-hidden="true"></span>Computing course · Experiment 6 · 10 min</p>
+  <h1 id="experiment-title">How do three Imps <em>form a ring?</em></h1>
+  <p class="lead">Three Imps keep one another alive by copying a single instruction. What happens if you give them one extra cell?</p>
+  <p><a href="#resources">Worksheet and teacher notes</a> · <a href="fang.html">Experiment 5 · How does Fang trap an Imp?</a></p>
+  <div class="lab" id="ring">
+    <h2>Try it on paper</h2>
+    <p>Draw a clock with 80 marks, numbered 0 to 79. Circle 57, 4 and 31. These are the next three addresses to run, in order. The first and third contain MOV. Cell 4 holds a jump.</p>
+    <p>Begin at 57. Write MOV 27 places clockwise from that cell, wrapping around at 80. Move the process from 57 to 58 and send it to the back of the queue. Repeat for 4 and 31. Who writes the instruction for 58?</p>
+    <p>Use the <a href="#resources">worksheet</a> to try an 81-cell clock and find two more working rings.</p>
+  </div>
+  <p class="note">The browser models the six instructions of the launcher and the memory they change. All 255 displayed turns match the Mac engine. The pMARS debugger confirmed all 492 instructions across 21 trials.</p>
+  <details><summary>Read the launcher</summary>
+    <p>Imp Ring is one warrior with three processes. The app’s launcher uses the three-point ring idea introduced by Anders Ivner. This version loads at 0. The six instructions occupy cells 0 through 5.</p>
+    <div class="codepair">
+      <div><h3>Three processes</h3><pre><code>S     EQU   27
+      ORG   start
+start MOV.I $imp, $imp-(S+1)
+      MOV.I $imp, $imp+(S-1)
+      SPL   $imp-(S+1), $0
+      SPL   $imp+(S-1), $0
+      JMP   $imp
+imp   MOV.I $0, $S</code></pre></div>
+      <div><h3>Watch cell 4</h3>
+        <p>In 80 cells, the first two moves copy the MOV at 5 to cells 57 and 31. Each SPL starts a child. Choose Start and step through to turn 4 to see the queue become 57 → 4 → 31.</p>
+        <p>The instruction at 4 is still a JMP. Will that jump ever run? Check the write on turn 5 and the instruction at the front of the queue.</p></div>
+    </div>
+    <p>The experiment sets the spacing S explicitly so you can deliberately break the ring. The library program calculates S from the core size and checks that it’s a whole number. The lesson allows six instructions, one more than the Nano preset.</p>
+    <p>Imp Ring executes one instruction per turn. A second warrior jumps in place at 40. Turn 1 is cycle 0. The trial ends when the last Imp stops or after 13 turns. Three surviving processes give a tie with the second warrior.</p>
+  </details>
+  <details id="proof"><summary>Explain the ring</summary>
+    <p><strong>What moves one cell?</strong> A process at 57 writes a copy 27 places ahead, at 4. The process itself waits at 58. The other two go next, passing the copy from 4 to 31 and then to 58. That last write arrives just before the first Imp reads 58.</p>
+    <p><strong>Why does an extra cell matter?</strong> In 81 cells the path becomes 58 → 4 → 31 → 58. Three copies finish exactly where they started. The first Imp has already moved on to 59. It runs DAT on turn 8. The other two can still run once each, then stop at 6 and 33 on turns 11 and 12.</p>
+    <p><strong>Which rings work?</strong> In these trials three copies must go one complete lap plus one cell. Multiply the spacing by three and subtract one to get the core size. Spacings 26, 27 and 28 work in 77, 80 and 83 cells respectively.</p>
+    <p><strong>Try a larger ring.</strong> The standard core contains 8,000 cells. What spacing would cover 8,001 cells in three copies? Check your answer in the Mac library’s Imp Ring listing.</p>
+  </details>
+</section>
+<section id="resources" class="band">
+  <div class="wrap">
+    <p class="label">Classroom materials</p>
+    <h2>Pass the instruction around</h2>
+    <p class="lead">One partner keeps the queue. The other writes the copies. Use the same rules on two different rings and explain the first turn that goes wrong.</p>
+    <div class="further">
+      <div><h3>Student worksheet</h3><p><a href="classroom/Ring-student.pdf">Print the one-page activity</a> · <a href="classroom/Ring-student.md" download>Editable text</a></p></div>
+      <div><h3>Teacher notes</h3><p><a href="classroom/Ring-teacher.pdf">Teaching plan and answers</a> · <a href="classroom/Ring-teacher.md" download>Editable text</a></p></div>
+    </div>
+    <p class="note">In the <a href="https://github.com/lcww1/CoreWar-Public#computing-course">Mac course edition</a>, choose Help → How do three Imps form a ring? The browser and paper versions work independently.</p>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap"><span>© 2026 Liam Welsh · Core War for Mac</span>
+<a href="support.html">Support</a><a href="privacy.html">Privacy policy</a>
+<a href="https://github.com/lcww1/CoreWar-Public">Source code</a></div></footer>
+</body></html>

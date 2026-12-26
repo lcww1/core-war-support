@@ -11,21 +11,21 @@
     },
     {
       title: "Write far, move one", opening: 5, end: 6,
-      text: "The copy at 4 replaced a jump just in time. The second Imp now runs MOV there and writes to 31. Each process advances only one cell before going to the back of the queue.",
+      text: "On turn 5 the copy at 4 replaces a jump just in time. On turn 6 the second Imp runs MOV there and writes to 31. Each process advances only one cell before going to the back of the queue.",
       prompt: "Where will the second Imp wait?", options: ["5", "31", "32"], answer: 0,
       hint: "The copy travels 27 cells. The process at 4 advances by just one.",
       why: "The second Imp waits at 5. The third is ready at 31. Check the queue for the first Imp."
     },
     {
       title: "Save the first Imp", opening: 6, end: 8,
-      text: "The first Imp is waiting at 58. Right now that cell holds DAT, which stops a process. The third Imp gets a turn first. It copies its MOV from 31, with the same spacing of 27.",
+      text: "After turn 6 the first Imp waits at 58. That cell still holds DAT, which stops a process. On turn 7 the third Imp acts first. It copies its MOV from 31, with the same spacing of 27.",
       prompt: "What runs at 58 on turn 8?", options: ["DAT", "JMP", "MOV"], answer: 2,
       hint: "Read the queue in order. The Imp at 31 writes before the one at 58 reads.",
       why: "31 + 27 = 58. The third Imp replaces DAT with MOV just in time. Choose Next to watch it run."
     },
     {
       title: "A lap and one more cell", opening: 7, end: 10,
-      text: "Follow the copies. They go from 57 to 4 to 31 to 58. Three lots of 27 make 81, one more than a lap. The first Imp now waits at 58. Give each Imp one more turn.",
+      text: "Follow the copies. They go from 57 to 4 to 31 to 58. Three lots of 27 make 81, one more than a lap. After turn 7 the first Imp waits at 58. Give each Imp one more turn.",
       prompt: "Which cell runs on turn 11?", options: ["58", "59", "60"], answer: 1,
       hint: "Three turns give each process one move. Count one cell on from 58.",
       why: "All three move forward one cell. The first Imp is at 59 and the others are at 6 and 33."
@@ -75,8 +75,9 @@
     }
     const landing = frames[6].write, needed = frames[6].queue[0];
     const result = landing === needed ? "Exact" : landing < needed ? "Short" : "Long";
-    const why = "Turn 7 writes to " + landing + ". The first Imp needs " + needed + ". " +
-      (result === "Exact" ? "All three keep going." : "The first runs DAT on turn 8. Try Last.");
+    const total = "3 × " + spacing + " = " + (3 * spacing) + ". Aim for " + size + " + 1.";
+    const why = "Turn 7 writes to " + landing + ". The first Imp needs " + needed + ". " + total + " " +
+      (result === "Exact" ? "All three keep going." : "Try Last to see the collapse.");
     return {frames, result, why};
   }
 

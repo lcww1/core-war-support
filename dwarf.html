@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Why does Dwarf miss? · Core War">
+<title>Why does Dwarf miss? · Core War</title>
+<link rel="icon" href="Icon.png"><link rel="stylesheet" href="site.css"><script defer src="dwarf.js"></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap" aria-label="Main">
+<a href="./" class="brand"><img alt="" width="40" height="40" src="Icon.png"> Core War <span>Redcode Lab</span></a>
+<div>
+<a href="./#lesson">Intro</a>
+<a href="dwarf.html">Course</a>
+<a href="./#classroom">Classroom</a>
+<a href="./#mac">Mac app</a>
+<a href="support.html">Support</a></div>
+<a class="repo" href="https://github.com/lcww1/CoreWar-Public">GitHub <span aria-hidden="true">↗</span></a>
+</nav></header>
+<main id="main">
+<section class="wrap course" aria-labelledby="experiment-title">
+  <p class="label"><span class="spectrum" aria-hidden="true"></span>Computing course · Experiment 1 · 10 min</p>
+  <h1 id="experiment-title">Why does Dwarf <em>miss?</em></h1>
+  <p class="lead">Can Dwarf catch a moving program by laying a trap every fifth cell? Start with a ring of 20 cells, then test your prediction in the 8,000-cell battle.</p>
+  <p><a href="#resources">Worksheet and teacher notes</a> · <a href="./#lesson">New to Core War? Meet Dwarf and Imp</a></p>
+  <div class="lab" id="miss">
+    <h2>Try it on paper</h2>
+    <p>Draw a ring numbered 0 to 19. Mark 0, add four, and mark again. Wrap round at 20. How many different cells do you reach? Repeat with steps of five and three.</p>
+    <p>Now let Imp move three cells between Dwarf’s drops. Dwarf advances five. Start with a gap of 871 and then 872. Can the gap reach zero? Use the <a href="#resources">worksheet</a> to trace both runs.</p>
+  </div>
+  <p class="note">The ring models a pointer. The battle table calculates addresses for Dwarf and Imp. All 12 final trials have been checked against the Mac engine and pMARS.</p>
+  <details class="deeper"><summary>What do the instructions do?</summary>
+    <p>Each cycle, Dwarf runs one instruction, then Imp runs one. Dwarf starts at 3413. Its three-instruction loop adds the stride to a pointer in 3416, copies a stop instruction called DAT to the target, then jumps back to the start.</p>
+    <p>Imp copies its own MOV instruction to the next cell and runs that cell on its next turn. Older traps get overwritten. Dwarf must replace the new copy just before Imp runs it. Running DAT stops Imp.</p>
+  </details>
+  <details class="deeper" id="proof"><summary>Explain the pattern with common factors</summary>
+    <p><strong>One pointer.</strong> On a ring of 20, a stride of four reaches 0, 4, 8, 12 and 16 before returning to 0. The greatest common divisor (GCD) is the largest whole number that divides both the ring size and the stride. The number of different marks is <code>20 ÷ GCD(20, stride)</code>.</p>
+    <p>Why? Returning to zero means travelling a whole number of laps. The first return is at the smallest positive multiple of the stride that is also a multiple of 20. With stride three that is 60, or 20 steps. With stride five it is 20, or four steps.</p>
+    <p><strong>Two moving addresses.</strong> Number drops from zero. For stride <var>s</var>, Dwarf targets <code>3416 + s + sk</code> on drop <var>k</var>. Imp is about to run <code>start + 1 + 3k</code>. Both addresses wrap every 8,000 cells. A meeting requires the starting gap to be divisible by <code>GCD(8000, s − 3)</code>.</p>
+    <p>At stride five the gap shrinks by two. An extra lap adds 8,000, so an odd gap always stays odd. Move Imp one cell ahead and the gap becomes 872. Drop 436 catches it at 5601. At stride four, Dwarf gains one per drop and catches the original Imp at 6908.</p>
+    <p>The rule predicts a possible meeting while these loops continue. A real battle could end earlier or change the code. In the original miss, Imp eventually rewrites Dwarf and both processes survive by running MOV.</p>
+  </details>
+</section>
+<section id="resources" class="band">
+  <div class="wrap">
+    <p class="label">Classroom materials</p>
+    <h2>Teach the experiment</h2>
+    <p class="lead">Use the student sheet in pairs, with one pupil tracing Dwarf and the other following Imp. The teacher notes include the worked answers, a common misconception and a follow-up challenge.</p>
+    <div class="further">
+      <div><h3>Student worksheet</h3><p><a href="classroom/Dwarf-student.pdf">Print the one-page activity</a> · <a href="classroom/Dwarf-student.md" download>Editable text</a></p></div>
+      <div><h3>Teacher notes</h3><p><a href="classroom/Dwarf-teacher.pdf">Teaching plan and answers</a> · <a href="classroom/Dwarf-teacher.md" download>Editable text</a></p></div>
+    </div>
+    <p class="note">The website works independently of the Mac app. In the <a href="https://github.com/lcww1/CoreWar-Public">course source edition</a>, choose Help → Why does Dwarf miss? For the earlier five-minute lesson, choose Help → Dwarf vs Imp.</p>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap"><span>© 2026 Liam Welsh · Core War for Mac</span>
+<a href="support.html">Support</a><a href="privacy.html">Privacy policy</a>
+<a href="https://github.com/lcww1/CoreWar-Public">Source code</a></div></footer>
+</body></html>

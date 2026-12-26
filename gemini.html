@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Why does Gemini drift? · Core War">
+<title>Why does Gemini drift? · Core War</title>
+<link rel="icon" href="Icon.png"><link rel="stylesheet" href="site.css"><script defer src="gemini.js"></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap" aria-label="Main">
+<a href="./" class="brand"><img alt="" width="40" height="40" src="Icon.png"> Core War <span>Redcode Lab</span></a>
+<div>
+<a href="./#lesson">Intro</a>
+<a href="./#course">Course</a>
+<a href="./#classroom">Classroom</a>
+<a href="./#mac">Mac app</a>
+<a href="support.html">Support</a></div>
+<a class="repo" href="https://github.com/lcww1/CoreWar-Public">GitHub <span aria-hidden="true">↗</span></a>
+</nav></header>
+<main id="main">
+<section class="wrap course" aria-labelledby="experiment-title">
+  <p class="label"><span class="spectrum" aria-hidden="true"></span>Computing course · Experiment 4 · 10 min</p>
+  <h1 id="experiment-title">Why does <em>Gemini drift?</em></h1>
+  <p class="lead">Gemini copies itself and jumps into the copy. Its first hop covers 100 cells. Why does the next one cover 101? Catch a number changing, then repair the copy.</p>
+  <p><a href="#resources">Worksheet and teacher notes</a> · <a href="seeker.html">Experiment 3 · How does Seeker find Mice?</a></p>
+  <div class="lab" id="gemini">
+    <h2>Try it on paper</h2>
+    <p>Draw three boxes numbered 0, 1 and 2. Write DAT in the first two and MOV in the third. Put the number 99 in box 1. Add the box number to the number inside it to find where to copy box 0.</p>
+    <p>Increase the 99 by one. Now copy box 1, including its new number, to the next box along. Add the new box number to the number inside it. How far will the next copy travel?</p>
+    <p>Use the <a href="#resources">student worksheet</a> to try two ways of jumping and test a repair.</p>
+  </div>
+  <p class="note">The diagram shows key turns in an 800-cell core. Every displayed turn has been checked against the Mac engine. The 21 battle outcomes agree with pMARS.</p>
+  <details><summary>Read the copy loop</summary>
+    <p>This is the app’s adaptation of Gemini. The source and destination pointers sit in the first two cells. Each is a DAT instruction storing a number in its B-field. The third cell, labelled <code>start</code>, is where execution begins.</p>
+    <div class="codepair">
+      <div><h3>Follow</h3><pre><code>GAP   EQU    100
+      ORG    start
+src   DAT    #0, #0
+dst   DAT    #0, #GAP-1
+start MOV.I  @src, @dst
+      ADD.AB #1, $src
+      ADD.AB #1, $dst
+      SEQ.AB #9, $src
+      JMP    $start
+      SUB.AB #7, $dst
+      JMP    @dst</code></pre></div>
+      <div><h3>Walk the loop</h3><p><code>MOV.I</code> copies one whole cell. The two <code>ADD</code> instructions advance the pointers. Once nine cells are copied, <code>SEQ</code> skips the jump back to the start.</p>
+      <p>The destination pointer now points just beyond the copy. Subtracting 7 takes it back to the third cell, the new MOV. The indirect jump <code>JMP @dst</code> follows it there.</p></div>
+    </div>
+    <p><strong>Fixed</strong> changes the last line to <code>JMP $start+GAP</code>. It advances 100 cells from the current entry. <strong>Reset</strong> keeps that jump and replaces the SUB line with <code>MOV.AB #GAP-1, $dst+GAP</code>. This restores 99 in the copy’s pointer just before each jump.</p>
+    <p>In the Mac experiment, Gemini loads at 0. A second warrior at 760 jumps in place. Turn 1 is cycle 0. A trial runs until Gemini stops or until the first instruction after the chosen jump has run. If both warriors are still running, the round is a tie.</p>
+  </details>
+  <details id="proof"><summary>Explain the drift</summary>
+    <p><strong>When did the value change?</strong> On turn 1 Gemini copies its source pointer while the number inside is still zero. On turn 3 the destination pointer changes from 99 to 100. When Gemini copies that pointer on turn 6, the new cell at 101 inherits 100.</p>
+    <p><strong>Where does the next copy go?</strong> Add the address of the new pointer to its value. The sum is 101 + 100 = 201. This puts the next MOV at 203. A jump of 100 from 102 lands one cell early, on DAT at 202. Restoring 99 moves the copy back one cell and the very same jump now reaches MOV.</p>
+    <p><strong>Can you predict the eighth landing?</strong> Start at 2. The Follow gaps are 100, 101, 102, 103, 104, 105, 106 and 107. The extra distances add up to 28. Eight jumps of 100 make one complete lap of the core, so Gemini lands at 30. Reset brings it back to 2.</p>
+    <p>Try explaining why seeing the first jump succeed tells you so little about the second. What would you include in a test for this bug?</p>
+  </details>
+</section>
+<section id="resources" class="band">
+  <div class="wrap">
+    <p class="label">Classroom materials</p>
+    <h2>Trace a changing pointer on paper</h2>
+    <p class="lead">One partner updates the numbers. The other copies exactly what is on the page. Swap roles and see whether the repair lasts for another hop.</p>
+    <div class="further">
+      <div><h3>Student worksheet</h3><p><a href="classroom/Gemini-student.pdf">Print the one-page activity</a> · <a href="classroom/Gemini-student.md" download>Editable text</a></p></div>
+      <div><h3>Teacher notes</h3><p><a href="classroom/Gemini-teacher.pdf">Teaching plan and answers</a> · <a href="classroom/Gemini-teacher.md" download>Editable text</a></p></div>
+    </div>
+    <p class="note">In the <a href="https://github.com/lcww1/CoreWar-Public#computing-course">Mac course edition</a>, choose Help → Why does Gemini drift? The browser and paper versions work independently.</p>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap"><span>© 2026 Liam Welsh · Core War for Mac</span>
+<a href="support.html">Support</a><a href="privacy.html">Privacy policy</a>
+<a href="https://github.com/lcww1/CoreWar-Public">Source code</a></div></footer>
+</body></html>

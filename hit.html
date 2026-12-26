@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Can one hit stop all three Imps? · Core War">
+<title>Can one hit stop all three Imps? · Core War</title>
+<link rel="icon" href="Icon.png"><link rel="stylesheet" href="site.css"><script defer src="hit.js"></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap" aria-label="Main">
+<a href="./" class="brand"><img alt="" width="40" height="40" src="Icon.png"> Core War <span>Redcode Lab</span></a>
+<div>
+<a href="./#lesson">Intro</a>
+<a href="./#course">Course</a>
+<a href="./#classroom">Classroom</a>
+<a href="./#mac">Mac app</a>
+<a href="support.html">Support</a></div>
+<a class="repo" href="https://github.com/lcww1/CoreWar-Public">GitHub <span aria-hidden="true">↗</span></a>
+</nav></header>
+<main id="main">
+<section class="wrap course" aria-labelledby="experiment-title">
+  <p class="label"><span class="spectrum" aria-hidden="true"></span>Computing course · Experiment 7 · 10 min</p>
+  <h1 id="experiment-title">Can one hit stop <em>all three Imps?</em></h1>
+  <p class="lead">The ring survives a shot on turn 6. It also survives a shot on turn 8. What happens if you fire on turn 7?</p>
+  <p><a href="#resources">Worksheet and teacher notes</a> · <a href="ring.html">Experiment 6 · How do three Imps form a ring?</a></p>
+  <div class="lab" id="hit">
+    <h2>Try it on paper</h2>
+    <p>Write the queue after turn 6 on three slips in order, 31, 58 and 5. In memory, cells 31 and 5 hold MOV. Cells 58, 32, 59, 6 and 33 hold DAT. Keep the slips separate from this record of memory.</p>
+    <p>Run the front slip first. MOV writes MOV 27 cells ahead, wrapping at 80. Add one to the address on the slip and send it to the back. DAT removes the slip. Then One Shot can replace one instruction with DAT just once, on the turn you choose.</p>
+    <p>Try a shot at 58 on turn 7, then reset and fire on turn 8 instead. Who reads cell 58 first? Use the <a href="#resources">worksheet</a> to follow both queues.</p>
+  </div>
+  <p class="note">The browser models the ring and a single timed shot. All 269 displayed turns match the Mac engine. The pMARS debugger confirmed all 535 instruction fetches across 21 trials.</p>
+  <details><summary>Read One Shot</summary>
+    <p>In an 80-cell core the <a href="ring.html">Imp Ring launcher</a> starts at 0. One Shot starts at 40. Each turn, one process from Imp Ring runs first. One Shot runs second if the battle is still going.</p>
+    <div class="codepair">
+      <div><h3>Fire at 58 on turn 7</h3><pre><code>;redcode-94
+;name One Shot
+;assert 1
+wait DJN.B $wait, #6
+     MOV.I $bomb, $17
+     JMP   $0
+bomb DAT   $0, $0
+     END</code></pre></div>
+      <div><h3>Change the countdown</h3>
+        <p>DJN subtracts one from its own counter and repeats while the result is nonzero. On turn 6 the count reaches zero. The MOV at 41 runs on the next turn.</p>
+        <p>MOV copies the DAT at 43 to 41 + 17 = 58. Then the JMP at 42 loops in place. Try a count of 7 and an offset of −36. When and where will the shot land?</p></div>
+    </div>
+    <p>Turn 1 is cycle 0. The trial ends when the last Imp stops or after 13 turns. If both warriors still have a process at the limit, the result is a tie.</p>
+  </details>
+  <details id="proof"><summary>Explain the timing</summary>
+    <p><strong>Who writes last?</strong> On turn 7 the Imp at 31 copies MOV to 58. That repairs a turn 6 shot. Fire on turn 7 instead and One Shot writes DAT over the new copy. All three processes are still waiting at the end of the turn.</p>
+    <p><strong>Who reads first?</strong> On turn 8, the Imp at 58 runs whatever the last writer left there. A turn 7 shot stops it. A turn 8 shot lands after it has already copied MOV to 5. Both trials end turn 8 with DAT in cell 58. Check the queue to tell them apart.</p>
+    <p><strong>Why do the other two stop?</strong> After a turn 7 hit, a spare MOV from the launcher lets 5 supply 32. Then 32 supplies 59. But the first Imp never reached 59, so nobody copies MOV to 6. The Imp at 6 runs DAT on turn 11, leaving 33 without a copy. The last Imp stops there on turn 12.</p>
+    <p><strong>Try the same shot elsewhere.</strong> Keep turn 8 and aim at 5. When will the next Imp read that cell? Find a hit at 32 too. Then swap the order on paper. If One Shot went first, when should it fire at 58?</p>
+  </details>
+</section>
+<section id="resources" class="band">
+  <div class="wrap">
+    <p class="label">Classroom materials</p>
+    <h2>Keep two records</h2>
+    <p class="lead">One partner tracks what the cell holds. The other tracks what each Imp runs. Can you explain why two identical memory readings lead to different results?</p>
+    <div class="further">
+      <div><h3>Student worksheet</h3><p><a href="classroom/Hit-student.pdf">Print the one-page activity</a> · <a href="classroom/Hit-student.md" download>Editable text</a></p></div>
+      <div><h3>Teacher notes</h3><p><a href="classroom/Hit-teacher.pdf">Teaching plan and answers</a> · <a href="classroom/Hit-teacher.md" download>Editable text</a></p></div>
+    </div>
+    <p class="note">In the <a href="https://github.com/lcww1/CoreWar-Public#computing-course">Mac course edition</a>, choose Help → Can one hit stop all three Imps? The browser and paper versions work independently.</p>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap"><span>© 2026 Liam Welsh · Core War for Mac</span>
+<a href="support.html">Support</a><a href="privacy.html">Privacy policy</a>
+<a href="https://github.com/lcww1/CoreWar-Public">Source code</a></div></footer>
+</body></html>

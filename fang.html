@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="How does Fang trap an Imp? · Core War">
+<title>How does Fang trap an Imp? · Core War</title>
+<link rel="icon" href="Icon.png"><link rel="stylesheet" href="site.css"><script defer src="fang.js"></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap" aria-label="Main">
+<a href="./" class="brand"><img alt="" width="40" height="40" src="Icon.png"> Core War <span>Redcode Lab</span></a>
+<div>
+<a href="./#lesson">Intro</a>
+<a href="./#course">Course</a>
+<a href="./#classroom">Classroom</a>
+<a href="./#mac">Mac app</a>
+<a href="support.html">Support</a></div>
+<a class="repo" href="https://github.com/lcww1/CoreWar-Public">GitHub <span aria-hidden="true">↗</span></a>
+</nav></header>
+<main id="main">
+<section class="wrap course" aria-labelledby="experiment-title">
+  <p class="label"><span class="spectrum" aria-hidden="true"></span>Computing course · Experiment 5 · 10 min</p>
+  <h1 id="experiment-title">How does Fang <em>trap an Imp?</em></h1>
+  <p class="lead">Fang drops a jump in Imp’s path. Move Imp’s starting point by one cell and the trap vanishes. Can you catch the moment it happens?</p>
+  <p><a href="#resources">Worksheet and teacher notes</a> · <a href="gemini.html">Experiment 4 · Why does Gemini drift?</a></p>
+  <div class="lab" id="fang">
+    <h2>Try it on paper</h2>
+    <p>Draw boxes 28 to 31. Imp starts at 21. On every turn it copies its MOV one cell ahead and follows on the next turn. After eight turns, mark the cell Imp is about to read.</p>
+    <p>Fang always moves first. On turn 9 write JMP in box 29. Now read the marked cell aloud. A JMP sends Imp to the pit at 1. A MOV copies itself into the next box.</p>
+    <p>Try again from 20 and 22. The <a href="#resources">student worksheet</a> has a table for your predictions and a new trap to aim.</p>
+  </div>
+  <p class="note">Each turn shows Fang’s instruction followed by Imp’s. All 294 turns have been checked against the Mac engine and the order of all 588 instructions against pMARS.</p>
+  <details><summary>Read the two programs</summary>
+    <p>Fang loads at 0 and starts at 2, labelled <code>loop</code>. Its pointer lives at 0, its pit at 1 and its jump template at 7. Imp starts at the cell you choose. Both use the same 800 cells of memory.</p>
+    <div class="codepair">
+      <div><h3>Fang</h3><pre><code>STEP EQU    11
+     ORG    loop
+ptr  DAT    #0, #7
+pit  SPL    $0, #0
+loop ADD.AB #STEP, $ptr
+     MOV.A  #pit-ptr, $fang
+     SUB.BA $ptr, $fang
+     MOV.I  $fang, @ptr
+     JMP    $loop
+fang JMP    $0, #0</code></pre></div>
+      <div><h3>Imp</h3><pre><code>MOV.I $0, $1</code></pre>
+      <p>Imp copies its entire instruction into the next cell. The next time Imp gets a turn it reads that cell afresh. Another warrior can change it in the meantime.</p>
+      <p>In Fang’s pit, <code>SPL $0</code> starts a child at the same address. The parent moves on one cell. Each process waits in the queue for its warrior’s turn.</p></div>
+    </div>
+    <p><code>ADD.AB</code> increases the pointer by the stride. <code>MOV.A</code> puts 1 into the jump template and <code>SUB.BA</code> subtracts the pointer from it. <code>MOV.I</code> copies the whole jump to the address found through <code>@ptr</code>. The last instruction in the loop takes Fang back to the ADD.</p>
+    <p>The experiment counts from turn 1 (engine cycle 0) and ends after 14 turns. A tie means both warriors still have a process. It tells you very little about what those processes are doing.</p>
+  </details>
+  <details id="proof"><summary>Explain the trap</summary>
+    <p><strong>Which start works?</strong> The second trap goes to 7 + twice the stride. Imp is about to read its start + 8. For a catch, make those numbers equal. Strides 11, 12 and 13 catch starts 21, 23 and 25 respectively.</p>
+    <p><strong>What changes one cell either way?</strong> At stride 11, start 20 puts Imp at 28. It copies MOV over the new jump at 29. Start 21 puts it on the jump itself. Start 22 puts it at 30, already past the trap. Both 21 and 22 leave a JMP at 29. Look at Imp’s queue to tell them apart.</p>
+    <p><strong>Who controls the pit?</strong> Imp runs Fang’s SPL at 1 on turn 10. Both processes belong to Imp and share its turns. On turn 11 Fang’s ADD moves the pointer from 29 to 40. Imp’s parent runs the same ADD and moves it on to 51.</p>
+    <p><strong>Can Imp change the next trap?</strong> Replay turns 13 and 14 from start 21. Fang prepares a jump of −50, then Imp resets the distance to 1. Where would a process running that jump at 51 go?</p>
+  </details>
+</section>
+<section id="resources" class="band">
+  <div class="wrap">
+    <p class="label">Classroom materials</p>
+    <h2>Take turns sharing a memory</h2>
+    <p class="lead">One partner plays Fang, the other Imp. Use a pencil and an eraser. Keep a finger on the cell you will read next.</p>
+    <div class="further">
+      <div><h3>Student worksheet</h3><p><a href="classroom/Fang-student.pdf">Print the one-page activity</a> · <a href="classroom/Fang-student.md" download>Editable text</a></p></div>
+      <div><h3>Teacher notes</h3><p><a href="classroom/Fang-teacher.pdf">Teaching plan and answers</a> · <a href="classroom/Fang-teacher.md" download>Editable text</a></p></div>
+    </div>
+    <p class="note">In the <a href="https://github.com/lcww1/CoreWar-Public#computing-course">Mac course edition</a>, choose Help → How does Fang trap an Imp? The browser and paper versions work independently.</p>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap"><span>© 2026 Liam Welsh · Core War for Mac</span>
+<a href="support.html">Support</a><a href="privacy.html">Privacy policy</a>
+<a href="https://github.com/lcww1/CoreWar-Public">Source code</a></div></footer>
+</body></html>

@@ -277,3 +277,15 @@ footer span{margin-right:auto}
 .strip .landing{outline:3px solid var(--focus);outline-offset:-3px}
 @media(max-width:420px){.strip{gap:4px}.strip small{font-size:.74rem}.strip div{font-size:.9rem}}
 @media(forced-colors:active){.strip .landing{outline-color:Highlight}.strip div{border:1px solid CanvasText}}
+.course-list .next-experiment:nth-child(5){border-color:#ffac90;grid-column:1/-1}
+.course-list .next-experiment:nth-child(5) .label{color:#ffac90}
+#fang #turn{font:600 1.04rem/1.4 var(--mono);color:var(--accent);margin-top:0}
+#fang .move{display:grid;grid-template-columns:1fr auto;gap:3px;padding:10px 14px;border-radius:9px;background:var(--panel);margin-top:10px;text-align:left}
+#fang .move code{color:var(--accent)}
+#fang .move span{grid-column:1/-1;font-size:1rem}
+#fang #pointer{font-weight:650;color:var(--ink)}
+#fang #memory{grid-template-columns:repeat(5,minmax(0,1fr))}
+#fang #memory div{background:var(--panel);border-color:#637183}
+#fang #memory .landing{background:#383021;color:var(--focus)}
+#fang #queue{font:700 1.21rem var(--mono)}
+#fang .legend{font-size:.88rem}

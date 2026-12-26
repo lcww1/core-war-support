@@ -1,44 +1,172 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="no-referrer"><title>Core War support</title>
-<style>
-:root{color-scheme:light dark;--bg:#f9f9f7;--fg:#19232d;--muted:#555f6a;--link:#0059ac;--line:#cdd4db;--wash:#e8eff6}
-@media(prefers-color-scheme:dark){:root{--bg:#16191f;--fg:#f3f6f9;--muted:#b5c0cc;--link:#88c9ff;--line:#404956;--wash:#223348}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.58 system-ui,sans-serif}
-a{color:var(--link);text-underline-offset:.18em;overflow-wrap:anywhere}a:focus-visible{outline:3px solid var(--link);outline-offset:4px}
-main,nav,footer{width:min(100% - 40px,720px);margin:auto}nav,footer{display:flex;gap:20px;align-items:center;flex-wrap:wrap;padding:24px 0;font-size:.92rem}
-nav{border-bottom:1px solid var(--line);margin-bottom:42px}nav strong{margin-right:auto}nav img{height:42px;width:42px}
-footer{border-top:1px solid var(--line);margin-top:54px;margin-bottom:28px;color:var(--muted)}
-h1,h2,h3{line-height:1.16;letter-spacing:-.035em;text-wrap:balance}h1{font-size:clamp(2rem,5.3vw,3.1rem);margin:.3em 0}
-h2{font-size:1.38em;margin:1.65em 0 .45em}p{margin:0 0 1em}strong{font-weight:650}
-.kicker{font:600 .83rem/1.6 ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--link)}
-.small{color:var(--muted);font-size:.96rem}.notice{padding:18px 24px;border-radius:16px;background:var(--wash)}
-details{padding:16px 0;border-bottom:1px solid var(--line)}summary{font-weight:600;cursor:pointer}details p{margin:10px 0 0}
-.preview main,.preview nav,.preview footer{max-width:1100px;width:min(100% - 40px,1100px)}
-.hero{display:flex;align-items:center;gap:26px}.hero img{width:clamp(72px,15vw,150px);height:auto}
-.hero p{margin:0;color:var(--muted);font-size:1.22rem}.deck{font-size:1.23em;max-width:48em;margin:1.2em 0}
-.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 18px}
-figure{margin:0}figure:first-child{grid-column:1/-1}figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
-figcaption{font-size:.95rem;font-weight:600;margin:8px 0 0}.copy{white-space:pre-line;max-width:72ch;overflow-wrap:anywhere}
-@media(max-width:680px){.gallery{grid-template-columns:1fr}.hero{gap:14px}nav{gap:12px;margin-bottom:22px}nav img{width:32px;height:32px}}
-</style></head><body class="public">
-<nav aria-label="Main"><img alt="" src="Icon.png"><strong>Core War for Mac</strong>
-<a href="index.html">Support</a><a href="privacy.html">Privacy</a></nav>
-<main><div class="kicker">Mac support · macOS 14 or later</div>
-<h1>Get help with Core War</h1>
-<p>For a first battle, choose <strong>Help → Dwarf vs Imp — Five-Minute Lesson</strong>. For the rules, keyboard shortcuts and Redcode examples, open <strong>Help → Core War Help</strong>. Both work offline.</p>
-<h2>Contact Liam Welsh</h2>
-<p class="notice">Email <a href="mailto:PlateMath.support@gmail.com?subject=Core%20War">PlateMath.support@gmail.com</a> with <strong>Core War</strong> in the subject. You can also use this address for accessibility feedback, privacy questions and deletion requests.</p>
-<p>For a bug report, include the version from About Core War, your macOS version, the preset, the seed and the steps that led to the problem. A small example using an included warrior is ideal. Please omit private files and student information.</p>
-<h2>Common questions</h2>
-<details open><summary>Why is the old code still running?</summary>
-<p>Editing changes the source. Choose Load / Reset or press ⌘R to assemble it and start a new battle. Save a warrior with ⌘S to keep a copy in My Warriors.</p></details>
-<details><summary>Where did my draft go?</summary>
-<p>Choose File → Recover Draft after replacing or removing an unsaved warrior. Use Save Warrior As Copy to keep a separate version. The workspace reopens at cycle zero, without the recording.</p></details>
-<details><summary>What if autosave stops?</summary>
-<p>Keep the window open. Save each changed warrior as a copy or export it to a new file. Close any second copy of Core War and reopen the app. If you saw a message that both versions were saved, open File → Import Earlier Setup and look for a conflicting copy in the backup list. Preview it before restoring.</p></details>
-<details><summary>How can I find a cell without using the mouse?</summary>
-<p>Press ⌘G, enter a cell number and press Return. The nearby instructions appear in the inspector. Press ⌘[ or ⌘] to move to an adjacent cell. Try ⌥⌘B for the board and ⌥⌘T for the timeline.</p></details>
-<details><summary>How do I keep a copy outside the app?</summary>
-<p>Choose File → Export Warrior and select a destination for the Redcode text. Imports create local copies. Your original file stays in its original location.</p></details></main><footer>© 2026 Liam Welsh · Core War for macOS</footer></body></html>
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Predict where two tiny programs write, replay the deciding turns and change one digit. Try a five-minute Core War lesson or print the classroom activity.">
+<title>Core War: Redcode Lab · Learn and play on Mac</title>
+<link rel="icon" href="Icon.png"><link rel="stylesheet" href="site.css"><meta property="og:title" content="Core War: Redcode Lab">
+<meta property="og:description" content="Can a program survive a rewrite? Try Dwarf vs Imp in your browser.">
+<meta property="og:image" content="https://lcww1.github.io/core-war-support/media/07-replicators.png">
+<meta property="og:image:alt" content="Six replicators leave coloured bands in the Core War memory grid.">
+<script defer src="lesson.js"></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap" aria-label="Main">
+<a href="./" class="brand"><img alt="" width="40" height="40" src="Icon.png"> Core War <span>Redcode Lab</span></a>
+<div>
+<a href="./#lesson">Lesson</a>
+<a href="./#classroom">Classroom</a>
+<a href="./#mac">Mac app</a>
+<a href="support.html">Support</a></div>
+<a class="repo" href="https://github.com/lcww1/CoreWar-Public">GitHub <span aria-hidden="true">↗</span></a>
+</nav></header>
+<main id="main">
+<section class="intro wrap" aria-labelledby="question">
+  <div>
+    <p class="label"><span class="spectrum" aria-hidden="true"></span> A programming game</p>
+    <h1 id="question">Can a program<br><em>survive a rewrite?</em></h1>
+    <p class="lead">In Core War, tiny programs compete for the same memory. Imp copies itself. Dwarf lays traps. What happens when you change just one digit?</p>
+    <div class="actions">
+      <a class="button" href="#lesson">Try the 5-minute lesson <span aria-hidden="true">↓</span></a>
+      <a class="textlink" href="#classroom">Teaching materials</a>
+    </div>
+  </div>
+  <figure id="preview">
+    <div class="player">
+      <video controls playsinline preload="none" width="1920" height="1080" poster="media/07-replicators.png"
+        aria-label="Three battles in Core War for Mac" aria-describedby="film">
+        <source src="media/Core-War.mp4" type="video/mp4">
+        <a href="media/Core-War.mp4">Watch the preview</a>
+      </video>
+      <button class="play" hidden type="button"><span aria-hidden="true">▶</span> Watch the battles <small>0:20</small></button>
+    </div>
+    <figcaption id="film"><span>Core War: Redcode Lab for Mac</span> <a href="media/Core-War.mp4">Silent MP4</a></figcaption>
+    <details class="description"><summary>Video description</summary>
+      <p>Six replicators spread across the grid, leaving coloured bands. In the second battle, bombers cut diagonal tracks through the bands. In the last battle, Mice outlasts six rivals. The film has no sound.</p>
+    </details>
+  </figure>
+</section>
+
+<section class="band" id="lesson" aria-labelledby="lesson-title">
+  <div class="wrap">
+    <div class="section-title">
+      <div><p class="label">Browser lesson · 5 minutes</p><h2 id="lesson-title">Dwarf vs Imp</h2></div>
+      <p>Two programs share a ring of 8,000 cells. Each has one running process. Dwarf goes first in each cycle, then Imp. The last program still running wins. If both survive 80,000 cycles, they tie.</p>
+    </div>
+    <div class="lab" id="lab">
+      <div id="fallback">
+        <h3>Where does Imp write?</h3>
+        <p>Imp starts at cell 4291. Its only instruction, <code>MOV.I $0, $1</code>, copies itself one cell ahead. Which cell will Imp run next?</p>
+        <details><summary>Check your prediction</summary>
+        <p>Imp writes to 4292. It will run whatever is there on its next turn. Dwarf can replace that copy before Imp runs it.</p></details>
+        <p>Continue with the <a href="classroom/Dwarf-vs-Imp.pdf">worksheet and teacher key</a> or <a href="#paper">read the full experiment</a>.</p>
+      </div>
+    </div>
+    <p class="note">These turns come from two recorded runs in the Mac app. Both use the Standard core and seed 42. <a href="#paper">Read the traces as text</a>.</p>
+    <details class="deeper">
+      <summary>Read the Redcode behind the experiment</summary>
+      <p>Redcode is the language of Core War. Addresses are relative to the instruction being run. The cell after 7999 is 0.</p>
+      <div class="codepair">
+        <div>
+          <h3>Imp</h3>
+          <pre><code>MOV.I   $0, $1</code></pre>
+          <p>Copy the whole instruction from here (<code>$0</code>) to the next cell (<code>$1</code>). Move forward and run that cell.</p>
+        </div>
+        <div>
+          <h3>Dwarf</h3>
+          <pre><code>ADD.AB  #4, $3
+MOV.I   $2, @2
+JMP     $-2
+DAT     #0, #0</code></pre>
+          <p>Add four to the pointer in the last line, copy that <code>DAT</code> to the cell it points at, then jump back two lines. The first target is 3416 + 4. Try replacing <code>#4</code> with <code>#5</code>.</p>
+        </div>
+      </div>
+      <p>Get the annotated files for the simulator. <a href="examples/imp.red" download>Download Imp</a> · <a href="examples/dwarf.red" download>Download Dwarf</a></p>
+    </details>
+    <details class="deeper" id="math">
+      <summary>Why does changing four to five matter?</summary>
+      <p>Count Dwarf’s writes of DAT from zero. Call the write number <var>k</var>. Between writes, Imp moves three cells. At the instant Dwarf writes, Imp is about to run cell <code>4292 + 3k</code>, wrapping every 8,000 cells.</p>
+      <p><strong>Step 4.</strong> Dwarf targets <code>3420 + 4k</code>. It gains one cell on each write and closes a gap of 872. At <var>k</var> = 872, both addresses are 6908.</p>
+      <p><strong>Step 5.</strong> Dwarf targets <code>3421 + 5k</code>. The gap starts at 871 and shrinks by two each time. It stays odd even after a lap of 8,000. Dwarf misses the next instruction every time, and Imp copies over older traps.</p>
+      <p><strong>Try another start.</strong> If Imp started one cell further on, the gap would be 872. Could a step of five catch it?</p>
+      <details><summary>Check the arithmetic</summary>
+        <p>Yes. The gap would close at <var>k</var> = 436. Both addresses would be 5601. Starting positions matter as much as the code.</p>
+      </details>
+    </details>
+  </div>
+</section>
+
+<section class="wrap teaching" id="classroom" aria-labelledby="teach">
+  <div>
+    <p class="label">For teachers</p><h2 id="teach">One Mac, or just paper</h2>
+    <p>Give two students a program each and ask them to read the turns aloud. Pause before Imp runs cell 6908. What is in the cell now, and who put it there?</p>
+    <p>Use the first page with the class. The second has answers, a five-minute teaching plan and an extension on odd and even numbers.</p>
+    <div class="actions"><a class="button" href="classroom/Dwarf-vs-Imp.pdf">Open worksheet &amp; key <small>PDF</small></a>
+      <a class="textlink" href="classroom/Dwarf-vs-Imp.md" download>Editable text</a></div>
+  </div>
+  <div class="paper" id="paper">
+    <p class="label">Read on screen</p>
+    <h3>Whose code is running?</h3>
+    <details><summary>Student activity</summary>
+      <p>Each program has one process. In each cycle Dwarf acts first. Imp’s MOV copies itself one cell ahead. Dwarf writes DAT every three turns. Running DAT stops a process.</p>
+      <p><strong>Predict.</strong> Imp starts at 4291. Will it copy to 4290, 4291 or 4292? Dwarf’s first target is 3420. If it adds four, will it hit 3416, 3424 or 3420 next?</p>
+      <p><strong>Trace cell 6908.</strong> Who wins and why?</p>
+      <ol><li>Cycle 2616. Imp writes MOV.</li><li>Cycle 2617. Dwarf writes DAT.</li><li>Same cycle. Imp runs cell 6908.</li></ol>
+      <p><strong>Change four to five.</strong> Only the distance between Dwarf’s writes changes. Whose code runs now? Who survives?</p>
+      <ol><li>Cycle 7121. Imp replaces Dwarf’s ADD at 3413 with MOV.</li><li>Cycle 7122. Dwarf runs cell 3413 and copies to 3414.</li><li>Same cycle. Imp runs 3413 and copies to 3414 too.</li></ol>
+    </details>
+    <details><summary>Teacher key</summary>
+      <p><strong>First minute.</strong> Imp writes to 4292. Dwarf’s second target is 3424.</p>
+      <p><strong>Next two minutes.</strong> Dwarf replaces Imp’s copy before Imp can run it. Imp runs DAT and stops at cycle 2617. If the two writes were reversed, Imp would survive that turn.</p>
+      <p><strong>Last two minutes.</strong> Both processes now run Imp’s MOV. Both survive to the 80,000-cycle limit, so the score is a tie. A process can keep running even when its original code has gone.</p>
+      <p>For an extension, <a href="#math">compare the two step sizes</a>.</p>
+    </details>
+    <details><summary>Running the lesson on a Mac</summary>
+      <p>Choose <strong>Help → Dwarf vs Imp — Five-Minute Lesson</strong> or press Shift-Command-I. For each prediction, click a cell or press 1, 2 or 3, then Return. Replay the last three turns. Choose <strong>Change one digit</strong>, replace 4 with 5 and press Return.</p>
+      <p>The lesson runs in its own practice window. Students can start over without changing saved work.</p>
+    </details>
+  </div>
+</section>
+
+<section id="mac" class="band" aria-labelledby="mac-title">
+  <div class="wrap">
+    <p class="label">Free · macOS 14 or later</p>
+    <h2 id="mac-title">Inside the Mac app</h2>
+    <p class="lead">Write your own warriors in Redcode. Watch up to eight compete, pause on a write and rewind to the instruction that changed a cell. The simulator runs offline without an account.</p>
+    <div class="actions"><a href="https://github.com/lcww1/CoreWar-Public#build-and-test" class="button">Build from source <span aria-hidden="true">↗</span></a>
+      <a class="textlink" href="https://github.com/lcww1/CoreWar-Public/blob/main/docs/help.md">Read the user guide</a></div>
+    <div class="gallery"><figure><a href="media/07-replicators.png"><img loading="lazy" src="media/07-replicators.png" width="2880" height="1800" alt="Six variants of the same program spread across 8,000 cells in different colours. At cycle 12,000 their process counts rise and fall beside the grid."></a>
+<figcaption>Watch six programs race to copy themselves</figcaption></figure><figure><a href="media/02-lesson.png"><img loading="lazy" src="media/02-lesson.png" width="2560" height="1600" alt="The guided lesson shows why Imp encountered Dwarf’s stop instruction at cell 6908."></a>
+<figcaption>Replay the decisive turn</figcaption></figure><figure><a href="media/08-diagonals.png"><img loading="lazy" src="media/08-diagonals.png" width="2880" height="1800" alt="Four bombers and two replicators leave diagonal bands of blue, green and purple. The final grid is still available for inspection after the round ends."></a>
+<figcaption>See the pattern a battle leaves behind</figcaption></figure><details><summary>More Mac screenshots</summary><div class="gallery"><figure><a href="media/03-nano.png"><img loading="lazy" src="media/03-nano.png" width="2880" height="1800" alt="The 80-cell Nano board shows Imp copying MOV from cell 30 to cell 31. The inspector names its last writer."></a>
+<figcaption>Read individual instructions</figcaption></figure><figure><a href="media/09-seven-warriors.png"><img loading="lazy" src="media/09-seven-warriors.png" width="2880" height="1800" alt="Mice survives at cycle 7,235. A timeline below the orange and red bands marks where the other six programs were eliminated."></a>
+<figcaption>Trace a seven-way battle back to its turning point</figcaption></figure><figure><a href="media/04-ring.png"><img loading="lazy" src="media/04-ring.png" width="2880" height="1800" alt="In the Tiny ring, Mice and Dwarf leave patterns of writes around 800 cells. The assembled listing shows resolved addresses."></a>
+<figcaption>See how a program spreads</figcaption></figure><figure><a href="media/01-battle.png"><img loading="lazy" src="media/01-battle.png" width="2880" height="1800" alt="Mice, Dwarf and Imp compete across 8,000 cells. Dwarf’s source and a chart of the three process counts appear beside the grid."></a>
+<figcaption>Watch three programs share memory</figcaption></figure><figure><a href="media/06-your-turn.png"><img loading="lazy" src="media/06-your-turn.png" width="2560" height="1600" alt="The opening lesson asks where Imp will write. Three large cell buttons show their keyboard shortcuts beside the addresses."></a>
+<figcaption>Predict Imp’s first move</figcaption></figure><figure><a href="media/05-comparison.png"><img loading="lazy" src="media/05-comparison.png" width="2560" height="1600" alt="After a one-digit change, both warriors execute the same instruction. The lesson compares the takeover with the final tie."></a>
+<figcaption>Find out why the score changed</figcaption></figure></div></details></div>
+    <div class="further">
+      <div><h3>Try a different battle</h3>
+        <p>In the Mac app, open Library &amp; Scenarios with Shift-Command-L. Try Seeker against Mice. Which matters more, finding a rival quickly or making more copies? Run a match across several starting positions.</p></div>
+      <div><h3>Follow the evidence</h3>
+        <p>Press Command-G to inspect a cell. The inspector names its last writer and VoiceOver reads the addressing modes. Use Option-Command-T and the arrow keys to move through recorded turns. <a href="https://github.com/lcww1/CoreWar-Public/blob/main/docs/help.md#keyboard-and-accessibility">Keyboard and accessibility guide</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap about" aria-labelledby="more">
+  <div><p class="label">Further reading</p><h2 id="more">Explore Core War</h2>
+    <p>A. K. Dewdney and David Jones developed Core War. Dewdney introduced it in <cite>Scientific American</cite> in 1984. The examples here use the project’s own teaching versions of Dwarf and Imp.</p></div>
+  <ul>
+    <li><a href="https://corewar.co.uk/dewdney/1984-05.htm">The original 1984 column</a></li>
+    <li><a href="https://corewars.org/docs/guide.html">Ilmari Karonen’s beginner’s guide to Redcode</a></li>
+    <li><a href="https://corewar.co.uk/community.htm">Meet the Core War community</a></li>
+    <li><a href="https://github.com/lcww1/CoreWar-Public/blob/main/THIRD_PARTY_NOTICES.md">Warrior credits and sources</a></li>
+  </ul>
+</section>
+
+</main>
+<footer><div class="wrap"><span>© 2026 Liam Welsh · Core War for Mac</span>
+<a href="support.html">Support</a><a href="privacy.html">Privacy policy</a>
+<a href="https://github.com/lcww1/CoreWar-Public">Source code</a></div></footer>
+</body></html>
